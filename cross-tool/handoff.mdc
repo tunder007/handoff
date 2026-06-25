@@ -1,0 +1,64 @@
+---
+description: Session handoff — before /clear or any context reset, write a single structured handoff.md so a fresh agent (Claude or any LLM) can resume the work losslessly. A reflective index+delta artifact, not a transcript dump.
+globs:
+alwaysApply: false
+---
+
+# Session handoff → `handoff.md`
+
+When the user asks to **hand off the session**, **save context before `/clear` / a context reset**,
+or let a **fresh agent resume losslessly**, produce ONE `handoff.md` (default `./handoff.md`; if the
+user gives a `.md` path, write there; otherwise treat the argument as a focus-area). It is a
+reflective, front-loaded index+delta — **not** a transcript dump, and deliberately deeper than a raw
+export.
+
+## Step 1 — Inject deterministic context first
+
+```bash
+node .cursor/skills/handoff/scripts/gen-context.mjs   # adjust to where this skill lives
+```
+
+Use its output verbatim for git/file state: timestamp, model, repo path, branch, last commit,
+uncommitted-changes summary, key file map. Do not hand-guess git state.
+
+## Step 2 — Reflect over the session
+
+Answer all before writing: core objective + why it matters; what was accomplished (each decision
+with its WHY **and the rejected alternatives**, constraints verbatim); current state in four buckets
+(Done / In-progress with exact stop point / Blocked / Not started); failed approaches and why they
+failed; exact ordered file-anchored next actions (one primary directive first); open questions &
+blockers + what unblocks each; how to verify (install/run, build + test pass/fail counts, env
+gotchas).
+
+## Step 3 — Write `handoff.md` (exact H2 titles, in order)
+
+```
+## 1. Metadata & how to resume     [REQUIRED]
+## 2. Objective                    [REQUIRED]
+## 3. Current state                [REQUIRED]
+## 4. Next actions                 [REQUIRED]
+## 5. Decisions & rationale        [REQUIRED]
+## 6. Failed approaches            [RECOMMENDED]
+## 7. Constraints & do-not-touch
+## 8. File & artifact map
+## 9. Open questions & blockers
+## 10. Environment & verify        [REQUIRED]
+## 11. Glossary
+## 12. Confidence & freshness
+```
+
+Section 1 includes timestamp, model, repo path, branch + last commit, and this verbatim 2-line
+note: *"You are a fresh agent resuming this work. Read this file top-to-bottom, then start at Next
+actions."* Front-load goal/state/next-action. Reference artifacts (commits, PRs, ADRs, files) by
+path/URL — never paste them. Always capture the WHY including rejected alternatives. Tag per-section
+confidence (HIGH/MEDIUM/LOW) and flag anything stale. **No secrets/credentials. No `[TODO]`
+placeholders.**
+
+## Step 4 — Self-check (must pass)
+
+```bash
+node .cursor/skills/handoff/scripts/lint-handoff.mjs handoff.md
+```
+
+Fix every failure and re-run until clean, then report the final path and lint result. Same scripts
+and schema as the Claude Code `SKILL.md` and the Codex `AGENTS.md` section — one source of truth.

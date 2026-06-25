@@ -1,0 +1,50 @@
+{
+  "name": "@softeneers/handoff",
+  "version": "1.0.0",
+  "description": "Write a structured handoff.md before /clear so a fresh AI agent resumes losslessly — a reflective context handoff, deeper than a transcript export.",
+  "type": "module",
+  "bin": {
+    "handoff-context": "./scripts/gen-context.mjs",
+    "handoff-new": "./scripts/new-handoff.mjs",
+    "handoff-lint": "./scripts/lint-handoff.mjs",
+    "handoff-install": "./scripts/install.mjs"
+  },
+  "scripts": {
+    "test": "node scripts/self-test.mjs",
+    "self-test": "node scripts/self-test.mjs"
+  },
+  "files": [
+    "scripts",
+    "cross-tool",
+    "SKILL.md",
+    "functionalities",
+    "example-output"
+  ],
+  "keywords": [
+    "ai",
+    "agent",
+    "handoff",
+    "context-handoff",
+    "claude",
+    "claude-code",
+    "session",
+    "resume",
+    "llm"
+  ],
+  "author": "Softeneers <damian.tudor03@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tunder007/handoff.git"
+  },
+  "homepage": "https://github.com/tunder007/handoff#readme",
+  "bugs": {
+    "url": "https://github.com/tunder007/handoff/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
